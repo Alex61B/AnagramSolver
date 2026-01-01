@@ -1,6 +1,8 @@
-import * as fs from "fs";
-import * as path from "path";
+/* Imports */
+import * as fs from "node:fs";
+import * as path from "node:path";
 
+/* Helper Functions */
 function normalize(s: string): string {
   return s.toLowerCase().replace(/[^a-z]/g, "");
 }
@@ -9,7 +11,7 @@ function signature(s: string): string {
   return s.split("").sort().join("");
 }
 
-// index: signature -> words
+/* Index: signature -> words */
 function buildIndex(words: string[]): Map<string, string[]> {
   const index = new Map<string, string[]>();
 
@@ -30,7 +32,7 @@ function buildIndex(words: string[]): Map<string, string[]> {
   return index;
 }
 
-// generate all unique subset signatures (length 2..maxLen)
+/* Generate all unique subset signatures (length 2..maxLen) */
 function generateSubsetSignatures(letters: string, minLen = 2, maxLen = 6): Set<string> {
   const chars = normalize(letters).split("").sort();
   const out = new Set<string>();
@@ -42,7 +44,8 @@ function generateSubsetSignatures(letters: string, minLen = 2, maxLen = 6): Set<
 
     for (let i = start; i < chars.length; i++) {
       if (i > start && chars[i] === chars[i - 1]) continue; // skip duplicates
-      cur.push(chars[i]);
+      const ch = chars[i]!; // non-null because i is within bounds
+      cur.push(ch);
       backtrack(i + 1, cur);
       cur.pop();
     }
@@ -52,6 +55,7 @@ function generateSubsetSignatures(letters: string, minLen = 2, maxLen = 6): Set<
   return out;
 }
 
+/* Solve */
 function solve(letters: string, index: Map<string, string[]>): string[] {
   const clean = normalize(letters);
   if (clean.length === 0) return [];
