@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#f3efe3" />
+    <title>Anagram Solver</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">iPhone-ready</p>
+        <h1>Anagram Solver</h1>
+        <p class="subtitle">
+          Turn a handful of letters into every possible 2-6 letter word.
+        </p>
+      </section>
+
+      <section class="card">
+        <form data-form class="solver-form">
+          <label class="label" for="letters">Letters</label>
+          <input
+            id="letters"
+            data-letters
+            class="input"
+            inputmode="text"
+            maxlength="6"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="resate"
+          />
+          <button class="button" type="submit">Find words</button>
+        </form>
+
+        <p class="status" data-status>Loading dictionary...</p>
+
+        <section class="results-card">
+          <div class="results-header">
+            <h2>Results</h2>
+            <p data-stats>0 matches</p>
+          </div>
+          <ul class="results" data-results>
+            <li class="empty">No matches yet. Try another mix.</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

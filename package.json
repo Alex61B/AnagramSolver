@@ -2,11 +2,13 @@
   "name": "anagramsolver",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/cli.js",
   "scripts": {
-    "dev": "ts-node src/main.ts",
-    "build": "tsc",
-    "start": "node dist/main.js"
+    "dev": "npm run dev:cli --",
+    "dev:cli": "node --loader ts-node/esm src/cli.ts",
+    "build": "tsc && node scripts/build.mjs",
+    "start": "node dist/cli.js",
+    "serve": "node dist/server.js"
   },
   "repository": {
     "type": "git",
@@ -15,7 +17,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/Alex61B/AnagramSolver/issues"
   },

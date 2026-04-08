@@ -1,0 +1,9 @@
+{
+  "name": "Anagram Solver",
+  "short_name": "Anagrams",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3efe3",
+  "theme_color": "#f3efe3",
+  "icons": []
+}
